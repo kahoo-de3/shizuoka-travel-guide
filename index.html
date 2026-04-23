@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>静岡市 旅行ガイド｜富士山と駿河湾の街へ</title>
+<style>
+  :root{
+    --deep:#0b3d91;
+    --mid:#1976d2;
+    --light:#64b5f6;
+    --pale:#e3f2fd;
+    --sand:#fff8e1;
+    --ink:#0a1f44;
+    --accent:#ffcc33;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif;
+    color:var(--ink);
+    background:linear-gradient(180deg,#bbdefb 0%,#e3f2fd 40%,#ffffff 100%);
+    line-height:1.7;
+  }
+  /* ヘッダー：富士山と駿河湾のイメージ */
+  header{
+    position:relative;
+    height:420px;
+    overflow:hidden;
+    background:linear-gradient(180deg,#7ec8e3 0%,#4a90d9 45%,#1976d2 75%,#0b3d91 100%);
+  }
+  header .sun{
+    position:absolute;
+    top:60px;left:50%;transform:translateX(-50%);
+    width:90px;height:90px;border-radius:50%;
+    background:radial-gradient(circle,#fff7cc 0%,#ffd966 70%,rgba(255,200,0,0) 100%);
+    box-shadow:0 0 60px rgba(255,220,120,0.7);
+  }
+  header svg{position:absolute;bottom:0;left:0;width:100%;height:100%}
+  header .title-wrap{
+    position:absolute;z-index:3;top:40%;left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;color:#fff;
+    text-shadow:0 2px 12px rgba(0,30,80,0.6);
+  }
+  header h1{
+    font-size:2.6rem;letter-spacing:0.1em;
+    font-weight:700;margin-bottom:10px;
+  }
+  header p{font-size:1.1rem;letter-spacing:0.2em}
+  /* ナビ */
+  nav{
+    background:var(--deep);
+    padding:12px 20px;
+    position:sticky;top:0;z-index:10;
+    box-shadow:0 2px 10px rgba(0,0,0,0.2);
+  }
+  nav ul{
+    display:flex;justify-content:center;gap:30px;
+    list-style:none;flex-wrap:wrap;
+  }
+  nav a{
+    color:#fff;text-decoration:none;font-weight:600;
+    padding:6px 14px;border-radius:20px;
+    transition:background 0.2s;
+  }
+  nav a:hover{background:var(--mid)}
+  /* 本体 */
+  main{max-width:1100px;margin:0 auto;padding:40px 20px}
+  section{margin-bottom:60px}
+  h2{
+    font-size:1.8rem;color:var(--deep);
+    border-left:8px solid var(--accent);
+    padding:8px 16px;margin-bottom:24px;
+    background:linear-gradient(90deg,rgba(227,242,253,0.8),transparent);
+  }
+  h2 small{font-size:0.9rem;color:var(--mid);margin-left:12px;font-weight:normal}
+  .intro{
+    background:#fff;border-radius:12px;padding:24px;
+    box-shadow:0 4px 20px rgba(25,118,210,0.1);
+    border-top:5px solid var(--mid);
+  }
+  /* カードグリッド */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:22px;
+  }
+  .card{
+    background:#fff;
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow:0 6px 18px rgba(11,61,145,0.12);
+    border:1px solid #bbdefb;
+    transition:transform 0.2s,box-shadow 0.2s;
+    display:flex;flex-direction:column;
+  }
+  .card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 10px 24px rgba(11,61,145,0.22);
+  }
+  .card .head{
+    background:linear-gradient(135deg,var(--mid),var(--deep));
+    color:#fff;padding:14px 18px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .card .num{
+    background:var(--accent);color:var(--deep);
+    width:32px;height:32px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700;flex-shrink:0;
+  }
+  .card h3{font-size:1.15rem;line-height:1.4}
+  .card .body{padding:18px;flex:1;display:flex;flex-direction:column}
+  .card .desc{margin-bottom:14px;font-size:0.95rem}
+  .tag{
+    display:inline-block;background:var(--pale);color:var(--deep);
+    padding:3px 10px;border-radius:12px;font-size:0.8rem;
+    margin:0 6px 6px 0;font-weight:600;
+  }
+  .tag.study{background:#fff3cd;color:#856404}
+  .info{
+    margin-top:auto;
+    border-top:1px dashed #bbdefb;
+    padding-top:12px;font-size:0.88rem;
+  }
+  .info dt{
+    font-weight:700;color:var(--mid);
+    display:inline-block;width:70px;
+  }
+  .info dd{display:inline;margin:0}
+  .info div{margin-bottom:4px}
+  .official{
+    display:inline-block;margin-top:10px;
+    background:var(--mid);color:#fff;
+    padding:6px 14px;border-radius:20px;
+    text-decoration:none;font-size:0.85rem;font-weight:600;
+  }
+  .official:hover{background:var(--deep)}
+  .menu{
+    background:var(--sand);border-left:4px solid var(--accent);
+    padding:10px 14px;margin:10px 0;border-radius:6px;
+    font-size:0.9rem;
+  }
+  .menu strong{color:#b8860b}
+  /* 注意書き */
+  .notice{
+    background:#fff3cd;border:1px solid #ffeaa7;
+    border-radius:8px;padding:16px;margin-bottom:30px;
+    font-size:0.9rem;color:#856404;
+  }
+  /* フッター */
+  footer{
+    background:var(--deep);color:#fff;
+    text-align:center;padding:24px;
+    margin-top:40px;
+  }
+  footer .wave{height:40px;background:var(--deep)}
+  @media(max-width:600px){
+    header{height:320px}
+    header h1{font-size:1.8rem}
+    nav ul{gap:10px}
+    nav a{padding:4px 8px;font-size:0.9rem}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="sun"></div>
+  <!-- 富士山と駿河湾のSVGシルエット -->
+  <svg viewBox="0 0 1200 420" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- 遠景の山 -->
+    <polygon points="0,320 200,220 400,300 600,240 800,310 1000,230 1200,300 1200,420 0,420" fill="#2c5282" opacity="0.5"/>
+    <!-- 富士山本体 -->
+    <polygon points="400,330 600,110 800,330" fill="#4a6fa5"/>
+    <!-- 雪冠 -->
+    <polygon points="540,190 600,110 660,190 640,200 620,180 600,200 580,180 560,200" fill="#ffffff"/>
+    <polygon points="520,220 540,190 560,200 580,180 600,200 620,180 640,200 660,190 680,220 660,230 640,215 620,230 600,215 580,230 560,215 540,230" fill="#ffffff" opacity="0.9"/>
+    <!-- 駿河湾の波 -->
+    <path d="M0,340 Q150,320 300,340 T600,340 T900,340 T1200,340 L1200,420 L0,420 Z" fill="#1565c0" opacity="0.7"/>
+    <path d="M0,370 Q150,355 300,370 T600,370 T900,370 T1200,370 L1200,420 L0,420 Z" fill="#0d47a1" opacity="0.8"/>
+    <path d="M0,395 Q150,385 300,395 T600,395 T900,395 T1200,395 L1200,420 L0,420 Z" fill="#0b3d91"/>
+  </svg>
+  <div class="title-wrap">
+    <h1>静岡市 旅行ガイド</h1>
+    <p>富士山と駿河湾に抱かれた、歴史と海の街へ</p>
+  </div>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="#intro">はじめに</a></li>
+    <li><a href="#spots">観光スポット</a></li>
+    <li><a href="#food">食事スポット</a></li>
+    <li><a href="#tips">旅のヒント</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<section id="intro">
+  <div class="intro">
+    <h2>はじめに <small>– Welcome to Shizuoka –</small></h2>
+    <p>静岡市は、徳川家康が晩年を過ごした「大御所のまち」として知られ、弥生時代の登呂遺跡から世界文化遺産・三保松原まで、<strong>日本の歴史と自然が凝縮</strong>された街です。駿河湾の海の幸、お茶、富士山の絶景を一度に楽しめます。中学生の社会科の学習テーマにも直結するスポットが多く、「歩く教科書」のような旅が楽しめます。</p>
+  </div>
+</section>
+
+<div class="notice">
+  ※ 営業時間・定休日・料金・公式リンクは変更される場合があります。お出かけ前に必ず各施設の<strong>公式サイトで最新情報をご確認ください</strong>。
+</div>
+
+<!-- 観光スポット -->
+<section id="spots">
+  <h2>中学生にも学びになる 観光スポット10選 <small>– Sightseeing –</small></h2>
+
+  <div class="grid">
+
+    <!-- 1 -->
+    <div class="card">
+      <div class="head"><span class="num">1</span><h3>駿府城公園</h3></div>
+      <div class="body">
+        <div>
+          <span class="tag study">中学社会</span><span class="tag">徳川家康</span><span class="tag">城跡</span>
+        </div>
+        <p class="desc">徳川家康が将軍を引退後に「大御所」として政治を行った城。天守台の発掘調査現場が公開されており、歴史の「今」を見られるのが魅力。東御門・巽櫓では甲冑や資料展示も。</p>
+        <div class="info">
+          <div><dt>営業時間</dt><dd>東御門・巽櫓・坤櫓・紅葉山庭園 9:00–16:30（入場16:00まで）</dd></div>
+          <div><dt>定休日</dt><dd>月曜（祝日の場合翌平日）、年末年始</dd></div>
+          <div><dt>料金</dt><dd>各施設 大人200円 / 中学生以下無料（3施設共通券あり）</dd></div>
+        </div>
+        <a class="official" href="https://sumpu-castlepark.com/" target="_blank" rel="noopener">公式サイト →</a>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="card">
+      <div class="head"><span class="num">2</span><h3>久能山東照宮</h3></div>
+      <div class="body">
+        <div>
+          <span class="tag study">中学社会</span><span class="tag">国宝</span><span class="tag">家康公墓所</span>
+        </div>
+        <p class="desc">徳川家康が埋葬された最初の地。本殿・石の間・拝殿は国宝に指定されています。1159段の石段か、日本平からのロープウェイでアクセス。駿河湾を見下ろす絶景も必見。</p>
+        <div class="info">
+          <div><dt>営業時間</dt><dd>4〜9月 9:00–17:00 / 10〜3月 9:00–16:00</dd></div>
+          <div><dt>定休日</dt><dd>無休</dd></div>
+          <div><dt>料金</dt><dd>社殿 大人500円 / 小中学生200円、博物館別途</dd></div>
+        </div>
+        <a class="official" href="https://www.toshogu.or.jp/" target="_blank" rel="noopener">公式サイト →</a>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="card">
+      <div class="head"><span class="num">3</span><h3>登呂遺跡・登呂博物館</h3></div>
+      <div class="body">
+        <div>
+          <span class="tag study">中学社会</span><span class="tag">弥生時代</span><span class="tag">特別史跡</span>
+        </div>
+        <p class="desc">教科書にも載る弥生時代の集落・水田遺跡。復元された竪穴住居や高床倉庫を見学でき、博物館では火おこし・田植え体験も。日本の稲作文化のルーツを体感できる場所。</p>
+        <div class="info">
+          <div><dt>営業時間</dt><dd>博物館 9:00–16:30（入館16:00まで）</dd></div>
+          <div><dt>定休日</dt><dd>月曜（祝日の場合翌日）、祝日の翌日、年末年始</dd></div>
+          <div><dt>料金</dt><dd>常設展 大人300円 / 高校生・大学生200円 / 中学生以下無料</dd></div>
+        </div>
+        <a class="official" href="https://www.shizuoka-toromuseum.jp/" target="_blank" rel="noopener">公式サイト →</a>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="card">
+      <div class="head"><span class="num">4</span><h3>静岡浅間神社</h3></div>
+      <div class="body">
+        <div>
+          <span class="tag">重要文化財</span><span class="tag">家康元服の地</span>
+        </div>
+        <p class="desc">神部神社・浅間神社・大歳御祖神社の三社を総称。徳川家康が元服した由緒ある神社で、極彩色の社殿は国の重要文化財。漆塗りの豪華さは一見の価値あり。</p>
+        <div class="info">
+          <div><dt>営業時間</dt><dd>参拝自由（社務所 9:00–16:00頃）</dd></div>
+          <div><dt>定休日</dt><dd>無休</dd></div>
+          <div><dt>料金</dt><dd>参拝無料</dd></div>
+        </div>
+        <a class="official" href="https://www.shizuokasengen.net/" target="_blank" rel="noopener">公式サイト →</a>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="card">
+      <div class="head"><span class="num">5</span><h3>三保松原</h3></div>
+      <div class="body">
+        <div>
+          <span class="tag study">世界文化遺産</span><span class="tag">富士山絶景</span>
+        </div>
+        <p class="desc">富士山世界文化遺産の構成資産。約3万本の松林越しに望む富士山は日本三大松原のひとつ。「羽衣伝説」の舞台でもあり、文化・自然・伝承を一度に学べます。</p>
+        <div class="info">
+          <div><dt>営業時間</dt><dd>散策自由（みほしるべ 9:00–16:30）</dd></div>
+          <div><dt>定休日</dt><dd>みほしるべ 年末年始</dd></div>
+          <div><dt>料金</dt><dd>無料</dd></div>
+        </div>
+        <a class="official" href="https://miho-no-matsubara.jp/" target="_blank" rel="noopener">公式サイト →</a>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="card">
+      <div class="head"><span class="num">6</span><h3>日本平夢テラス</h3></div>
+      <div class="body">
+        <div>
+          <span class="tag">建築家 隈研吾</span><span class="tag">展望</span>
+        </div>
+        <p class="desc">標高307mの日本平山頂に建つ展望施設。富士山・駿河湾・南アルプス・伊豆半島までの360°パノラマ。展示ギャラリーでは日本平の自然・歴史も学べます。</p>
+        <div class="info">
+          <div><dt>営業時間</dt><dd>9:00–17:00（土曜は21:00まで）</dd></div>
+          <div><dt>定休日</dt><dd>第2火曜、年末</dd></div>
+          <div><dt>料金</dt><dd>無料</dd></div>
+        </div>
+        <a class="official" href="https://nihondaira-yumeterrace.jp/" target="_blank" rel="noopener">公式サイト →</a>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="card">
+      <div class="head"><span class="num">7</span><h3>東海道広重美術館</h3></div>
+      <div class="body">
+        <div>
+          <span class="tag study">中学美術</span><span class="tag">浮世絵</span><span class="tag">東海道五十三次</span>
+        </div>
+        <p class="desc">旧東海道の宿場町「由比宿」にある浮世絵専門美術館。歌川広重の名作「東海道五十三次」などを所蔵。版画の摺り体験コーナーもあり、江戸文化を体感できます。</p>
+        <div class="info">
+          <div><dt>営業時間</dt><dd>9:00–17:00（入館16:30まで）</dd></div>
+          <div><dt>定休日</dt><dd>月曜（祝日の場合翌日）、年末年始、展示替え期間</dd></div>
+          <div><dt>料金</dt><dd>大人520円 / 大学生・高校生310円 / 中学生以下無料</dd></div>
+        </div>
+        <a class="official" href="https://tokaido-hiroshige.jp/" target="_blank" rel="noopener">公式サイト →</a>
+      </div>
+    </div>
+
+    <!-- 8 -->
+    <div class="card">
+      <div class="head"><span class="num">8</span><h3>清見寺（せいけんじ）</h3></div>
+      <div class="body">
+        <div>
+          <span class="tag study">中学社会</span><span class="tag">今川・家康ゆかり</span>
+        </div>
+        <p class="desc">家康が幼少期に人質時代を過ごしたとされる寺。朝鮮通信使が立ち寄った国際交流の場でもあり、境内には家康手習いの間や多くの詩文が残ります。歴史の深さを感じる名刹。</p>
+        <div class="info">
+          <div><dt>営業時間</dt><dd>8:30–16:30</dd></div>
+          <div><dt>定休日</dt><dd>無休（法要等で拝観休止あり）</dd></div>
+          <div><dt>料金</dt><dd>大人300円 / 中高生200円 / 小学生100円</dd></div>
+        </div>
+        <a class="official" href="http://seikenji.com/" target="_blank" rel="noopener">公式サイト →</a>
+      </div>
+    </div>
+
+    <!-- 9 -->
+    <div class="card">
+      <div class="head"><span class="num">9</span><h3>フェルケール博物館（清水港湾博物館）</h3></div>
+      <div class="body">
+        <div>
+          <span class="tag">港湾文化</span><span class="tag">産業学習</span>
+        </div>
+        <p class="desc">清水港の歴史と海運文化を学べる博物館。明治・大正期の船舶模型や港の発展史、缶詰の歴史コーナーが充実。社会科の「産業と交通」の学びに最適。</p>
+        <div class="info">
+          <div><dt>営業時間</dt><dd>9:30–16:30</dd></div>
+          <div><dt>定休日</dt><dd>月曜（祝日の場合翌日）、年末年始</dd></div>
+          <div><dt>料金</dt><dd>大人400円 / 中高生・大学生300円 / 小学生150円</dd></div>
+        </div>
+        <a class="official" href="https://www.suzuyo.co.jp/suzuyo/fercule/" target="_blank" rel="noopener">公式サイト →</a>
+      </div>
+    </div>
+
+    <!-- 10 -->
+    <div class="card">
+      <div class="head"><span class="num">10</span><h3>静岡県立美術館</h3></div>
+      <div class="body">
+        <div>
+          <span class="tag study">中学美術</span><span class="tag">ロダン館</span>
+        </div>
+        <p class="desc">風景画の名品と、ロダン「考える人」など彫刻32点を常設展示する「ロダン館」が目玉。広大な敷地には彫刻が点在する散策路もあり、アートに親しめます。</p>
+        <div class="info">
+          <div><dt>営業時間</dt><dd>10:00–17:30（入館17:00まで）</dd></div>
+          <div><dt>定休日</dt><dd>月曜（祝日の場合翌平日）、年末年始</dd></div>
+          <div><dt>料金</dt><dd>常設展 大人300円 / 大学生以下無料（特別展は別料金）</dd></div>
+        </div>
+        <a class="official" href="https://spmoa.shizuoka.shizuoka.jp/" target="_blank" rel="noopener">公式サイト →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 食事スポット -->
+<section id="food">
+  <h2>静岡グルメ 食事スポット10選 <small>– Gourmet –</small></h2>
+
+  <div class="grid">
+
+    <!-- F1 -->
+    <div class="card">
+      <div class="head"><span class="num">1</span><h3>丁子屋（ちょうじや）</h3></div>
+      <div class="body">
+        <span class="tag">とろろ汁</span><span class="tag">慶長元年創業</span>
+        <p class="desc">東海道五十三次「鞠子（丸子）宿」の名物とろろ汁の老舗。茅葺き屋根の建物で、広重の浮世絵にも描かれた風景そのまま。400年以上の歴史ある味を体験。</p>
+        <div class="menu"><strong>おすすめ</strong>：丸子（とろろ汁・麦飯・味噌汁・香の物）1,680円 / 揚げとろセット</div>
+        <div class="info">
+          <div><dt>昼</dt><dd>11:00–15:00</dd></div>
+          <div><dt>夜</dt><dd>16:30–19:00（ディナー予約制の日あり）</dd></div>
+          <div><dt>定休日</dt><dd>木曜、第3水曜ほか</dd></div>
+        </div>
+        <a class="official" href="https://chojiya.info/" target="_blank" rel="noopener">公式サイト →</a>
+      </div>
+    </div>
+
+    <!-- F2 -->
+    <div class="card">
+      <div class="head"><span class="num">2</span><h3>清水港 みなみ</h3></div>
+      <div class="body">
+        <span class="tag">マグロ</span><span class="tag">清水港</span>
+        <p class="desc">マグロ水揚げ日本一の清水港ならではのマグロ専門店。本鮪の各部位を食べ比べできる贅沢丼は観光客に大人気。平日でも行列ができます。</p>
+        <div class="menu"><strong>おすすめ</strong>：スペシャル海鮮丼 / まぐろづくし定食 / 本鮪中トロ丼</div>
+        <div class="info">
+          <div><dt>昼</dt><dd>11:00–14:30</dd></div>
+          <div><dt>夜</dt><dd>17:00–21:00（L.O.20:30）</dd></div>
+          <div><dt>定休日</dt><dd>火曜</dd></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- F3 -->
+    <div class="card">
+      <div class="head"><span class="num">3</span><h3>炭焼きレストラン さわやか</h3></div>
+      <div class="body">
+        <span class="tag">静岡県民食</span><span class="tag">げんこつハンバーグ</span>
+        <p class="desc">静岡県内にしか店舗がない伝説のハンバーグチェーン。牛肉100%のげんこつハンバーグを目の前で鉄板に押し当てカットする演出が名物。</p>
+        <div class="menu"><strong>おすすめ</strong>：げんこつハンバーグ250g 1,408円 / おにぎりハンバーグ</div>
+        <div class="info">
+          <div><dt>昼夜通し</dt><dd>11:00–24:00（店舗で差あり）</dd></div>
+          <div><dt>定休日</dt><dd>元日</dd></div>
+        </div>
+        <a class="official" href="https://www.genkotsu-hb.com/" target="_blank" rel="noopener">公式サイト →</a>
+      </div>
+    </div>
+
+    <!-- F4 -->
+    <div class="card">
+      <div class="head"><span class="num">4</span><h3>魚市場食堂（清水魚市場 河岸の市）</h3></div>
+      <div class="body">
+        <span class="tag">海鮮丼</span><span class="tag">市場飯</span>
+        <p class="desc">清水魚市場の2階にある食堂。水揚げされたばかりの魚介を使った海鮮丼やマグロ料理を、リーズナブルに味わえます。市場見学とあわせて楽しむのが定番。</p>
+        <div class="menu"><strong>おすすめ</strong>：まかない丼 1,400円 / まぐろのカマ焼き / 本日の地魚定食</div>
+        <div class="info">
+          <div><dt>昼</dt><dd>9:30–15:00（L.O.14:30）</dd></div>
+          <div><dt>夜</dt><dd>営業なし（ランチのみ）</dd></div>
+          <div><dt>定休日</dt><dd>水曜（祝日の場合営業）</dd></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- F5 -->
+    <div class="card">
+      <div class="head"><span class="num">5</span><h3>海ぼうず 本店</h3></div>
+      <div class="body">
+        <span class="tag">静岡おでん</span><span class="tag">居酒屋</span>
+        <p class="desc">真っ黒なだしに串打ちのネタ、だし粉と青のりをかける「静岡おでん」の名店。黒はんぺんなど静岡ならではの種も豊富で、ご当地の味を一度に楽しめます。</p>
+        <div class="menu"><strong>おすすめ</strong>：静岡おでん盛り合わせ / 黒はんぺんフライ / 生しらす（時期限定）</div>
+        <div class="info">
+          <div><dt>昼</dt><dd>営業なし</dd></div>
+          <div><dt>夜</dt><dd>17:00–23:30（L.O.23:00）</dd></div>
+          <div><dt>定休日</dt><dd>不定休</dd></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- F6 -->
+    <div class="card">
+      <div class="head"><span class="num">6</span><h3>浮月楼（ふげつろう）</h3></div>
+      <div class="body">
+        <span class="tag">徳川慶喜ゆかり</span><span class="tag">日本料理</span>
+        <p class="desc">最後の将軍・徳川慶喜が20年間住んだ屋敷跡の日本料亭。駿府の歴史を感じる庭園を眺めながら、旬の食材を使った会席料理をいただける贅沢空間。</p>
+        <div class="menu"><strong>おすすめ</strong>：ランチ会席（駿河膳など）/ 季節の会席コース</div>
+        <div class="info">
+          <div><dt>昼</dt><dd>11:30–15:00（L.O.13:30）</dd></div>
+          <div><dt>夜</dt><dd>17:30–22:00（L.O.20:00）</dd></div>
+          <div><dt>定休日</dt><dd>不定休（公式サイト要確認）</dd></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- F7 -->
+    <div class="card">
+      <div class="head"><span class="num">7</span><h3>おがわ（駿河区）</h3></div>
+      <div class="body">
+        <span class="tag">静岡おでん</span><span class="tag">駄菓子屋スタイル</span>
+        <p class="desc">駄菓子屋の一角でおでんを楽しむ、静岡独特の文化を体験できる老舗。昭和レトロな店内で食べる黒はんぺんや牛すじは絶品。観光客にも人気。</p>
+        <div class="menu"><strong>おすすめ</strong>：黒はんぺん / 牛すじ / 玉子 / 餅巾着</div>
+        <div class="info">
+          <div><dt>昼</dt><dd>12:00–15:00頃</dd></div>
+          <div><dt>夜</dt><dd>17:00–20:00頃（売切次第終了）</dd></div>
+          <div><dt>定休日</dt><dd>木曜ほか不定休</dd></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- F8 -->
+    <div class="card">
+      <div class="head"><span class="num">8</span><h3>寿司処 清見田（きよみだ）など駿河湾寿司</h3></div>
+      <div class="body">
+        <span class="tag">駿河湾の地魚</span><span class="tag">寿司</span>
+        <p class="desc">駿河湾は日本一深い湾で、金目鯛、桜えび、しらす、深海魚など、ここでしか味わえないネタの宝庫。葵区中心街や清水港エリアに名店が集まります。</p>
+        <div class="menu"><strong>おすすめ</strong>：駿河湾握り / 桜えびの軍艦（春） / 生しらす（春・秋）</div>
+        <div class="info">
+          <div><dt>昼</dt><dd>11:30–14:00（店舗による）</dd></div>
+          <div><dt>夜</dt><dd>17:00–22:00（店舗による）</dd></div>
+          <div><dt>定休日</dt><dd>水曜または木曜が多い</dd></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- F9 -->
+    <div class="card">
+      <div class="head"><span class="num">9</span><h3>エスパルスドリームプラザ「清水すし横丁」</h3></div>
+      <div class="body">
+        <span class="tag">食べ歩き</span><span class="tag">家族向け</span>
+        <p class="desc">清水港エリアの大型複合施設内にある寿司テーマパーク。複数の寿司店が軒を連ね、ネタや価格帯を選べます。観覧車やちびまる子ちゃんランドも隣接し家族旅行に最適。</p>
+        <div class="menu"><strong>おすすめ</strong>：清水港まぐろ三昧 / 生しらす丼 / 駿河湾セット</div>
+        <div class="info">
+          <div><dt>昼</dt><dd>11:00–15:00</dd></div>
+          <div><dt>夜</dt><dd>17:00–21:00（店舗により変動）</dd></div>
+          <div><dt>定休日</dt><dd>施設に準ずる（不定休）</dd></div>
+        </div>
+        <a class="official" href="https://www.dream-plaza.co.jp/" target="_blank" rel="noopener">公式サイト →</a>
+      </div>
+    </div>
+
+    <!-- F10 -->
+    <div class="card">
+      <div class="head"><span class="num">10</span><h3>スマル亭</h3></div>
+      <div class="body">
+        <span class="tag">ご当地立ち食い</span><span class="tag">桜えび</span>
+        <p class="desc">静岡県中部で親しまれる立ち食いそば・うどんチェーン。名物は「桜えびかき揚げそば」。揚げたてのサクサクかき揚げとつゆの相性抜群で、旅の合間のひと休みに最適。</p>
+        <div class="menu"><strong>おすすめ</strong>：桜えびかき揚げそば 500円台〜 / しらす丼とのセット</div>
+        <div class="info">
+          <div><dt>昼夜通し</dt><dd>10:00–21:00頃（店舗で差あり）</dd></div>
+          <div><dt>定休日</dt><dd>店舗による</dd></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 旅のヒント -->
+<section id="tips">
+  <h2>旅のヒント <small>– Travel Tips –</small></h2>
+  <div class="intro">
+    <ul style="padding-left:22px">
+      <li><strong>モデルコース例</strong>：1日目 駿府城公園 → 静岡浅間神社 → 浮月楼ランチ → 登呂遺跡 → 海ぼうずで夕食<br>2日目 日本平夢テラス → 久能山東照宮 → 三保松原 → 清水港ですし横丁ランチ → 広重美術館</li>
+      <li><strong>アクセス</strong>：東京から東海道新幹線で「静岡駅」約60分。主要スポットへは駅前バス・しずてつバスが便利。清水方面は「静岡鉄道」利用がおすすめ。</li>
+      <li><strong>お土産</strong>：静岡茶、わさび漬け、安倍川もち、桜えび、黒はんぺんなど。駅ビル「ASTY静岡」で一通り揃います。</li>
+      <li><strong>ベストシーズン</strong>：富士山が最も映える冬（12〜2月）、桜えび漁の春（3〜5月）、生しらすの旬（春・秋）。</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>🗻 静岡市 旅行ガイド｜富士山と駿河湾の恵み 🌊</p>
+  <p style="font-size:0.85rem;margin-top:8px;opacity:0.8">※ 各施設の情報は執筆時点のものです。お出かけ前に公式サイトでご確認ください。</p>
+</footer>
+
+</body>
+</html>
